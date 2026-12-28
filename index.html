@@ -1,53 +1,66 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d20">
-<meta name="description" content="Piano Rush — музыкальная игра с падающими плитками">
-<link rel="manifest" href="manifest.json">
-<title>Piano Rush</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812"><meta name="description" content="Piano Rush 2.0 — ритм-игра с авторскими мелодиями">
+<link rel="manifest" href="manifest.json"><title>Piano Rush 2.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090812;color:#fff;font-family:system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
-main{width:min(100%,480px);padding:18px 14px 28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.brand{font-weight:900;letter-spacing:2px;font-size:23px}.sub{font-size:11px;color:#a8a0c4;letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#19162a;border:1px solid #302a48;border-radius:12px;padding:9px;text-align:center}.stat small{display:block;color:#a8a0c4;font-size:10px}.stat b{font-size:21px}
-#board{height:min(67vh,590px);min-height:390px;position:relative;overflow:hidden;border:1px solid #514477;border-radius:16px;background:linear-gradient(#19152e,#090812);display:grid;grid-template-columns:repeat(4,1fr);touch-action:none}
-.lane{position:relative;border-right:1px solid #ffffff20}.lane:last-child{border:0}.tile{position:absolute;left:6%;width:88%;height:78px;border-radius:9px;background:linear-gradient(145deg,#c3b0ff,#7652d9 55%,#37236d);border:1px solid #e5dcff;box-shadow:0 0 16px #9772ff88}
-#hitline{position:absolute;left:0;right:0;bottom:14%;height:2px;background:#c3aaff;box-shadow:0 0 13px #a77aff;pointer-events:none}
-#hint{position:absolute;bottom:5%;width:100%;text-align:center;color:#a99acb;font-size:11px;pointer-events:none}
-.overlay{position:absolute;inset:0;background:#090812eF;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:3}.overlay h1{font-size:30px;margin:0 0 8px}.overlay p{color:#c3badb;max-width:290px;font-size:14px;line-height:1.5}
-button{border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:14px;background:#8765ec;color:white;cursor:pointer}.controls{display:flex;gap:8px;margin-top:12px}.controls button{flex:1;background:#211c35;color:#eee}.foot{color:#9289aa;text-align:center;font-size:11px;margin-top:12px}
-</style>
-</head>
+main{width:min(100%,490px);padding:16px 13px 28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brand{font-weight:950;letter-spacing:2px;font-size:23px}.sub{font-size:10px;color:#a8a0c4;letter-spacing:1.2px}
+.panel{background:#171426;border:1px solid #342b50;border-radius:15px;padding:13px;margin-bottom:11px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}.stat{background:#19162a;border:1px solid #302a48;border-radius:11px;padding:8px 3px;text-align:center}.stat small{display:block;color:#a8a0c4;font-size:9px}.stat b{font-size:19px}
+#board{height:min(64vh,570px);min-height:370px;position:relative;overflow:hidden;border:1px solid #514477;border-radius:16px;background:linear-gradient(#19152e,#090812);display:grid;grid-template-columns:repeat(4,1fr);touch-action:none}
+.lane{position:relative;border-right:1px solid #ffffff20}.lane:last-child{border:0}.tile{position:absolute;left:5%;width:90%;height:76px;border-radius:9px;background:linear-gradient(145deg,#c8b8ff,#7652d9 55%,#37236d);border:1px solid #e5dcff;box-shadow:0 0 16px #9772ff88}
+#hitline{position:absolute;left:0;right:0;bottom:14%;height:2px;background:#c3aaff;box-shadow:0 0 13px #a77aff;pointer-events:none}.hitfx{position:absolute;bottom:14%;height:60px;width:25%;background:linear-gradient(transparent,#a88aff55);pointer-events:none;animation:pop .18s ease-out forwards}@keyframes pop{to{opacity:0;transform:scaleY(1.7)}}
+#hint{position:absolute;bottom:5%;width:100%;text-align:center;color:#a99acb;font-size:10px;pointer-events:none}
+.overlay{position:absolute;inset:0;background:#090812ed;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;z-index:3;overflow:auto}.overlay h1{font-size:27px;margin:0 0 6px}.overlay p{color:#c3badb;font-size:13px;line-height:1.45}
+button,select{border:0;border-radius:11px;padding:11px 14px;font-weight:800;font-size:13px;background:#8765ec;color:white;cursor:pointer}button:active{transform:scale(.98)}.secondary{background:#211c35;color:#eee}.wide{width:100%;max-width:290px}.choice{width:100%;max-width:300px;text-align:left;background:#1d1930;border:1px solid #41365f;margin:4px 0;padding:11px 12px}.choice.active{border-color:#ad91ff;background:#30234e}.choice small{display:block;color:#b9aecf;font-weight:500;margin-top:3px}
+.controls{display:flex;gap:8px;margin-top:10px}.controls button{flex:1}.foot{color:#9289aa;text-align:center;font-size:10px;margin-top:10px}.tag{font-size:10px;color:#bdaaff;letter-spacing:1px}.progress{height:4px;background:#302a42;border-radius:9px;overflow:hidden;margin-top:7px}.progress>i{display:block;height:100%;width:0;background:#ad91ff}
+</style></head>
 <body><main>
-<div class="top"><div><div class="brand">PIANO RUSH</div><div class="sub">RHYTHM • TAP • COMBO</div></div><button id="install" hidden>Установить</button></div>
-<div class="stats"><div class="stat"><small>СЧЁТ</small><b id="score">0</b></div><div class="stat"><small>КОМБО</small><b id="combo">0</b></div><div class="stat"><small>ЖИЗНИ</small><b id="lives">3</b></div></div>
-<div id="board"><div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div><div id="hitline"></div><div id="hint">НАЖИМАЙ НА ПЛИТКИ</div><div class="overlay" id="overlay"><div style="font-size:42px">🎹</div><h1>PIANO RUSH</h1><p>Нажимай на падающие плитки до того, как они пройдут нижнюю линию. Не промахивайся!</p><button id="start">ИГРАТЬ</button></div></div>
-<div class="controls"><button id="pause">Ⅱ Пауза</button><button id="sound">♫ Звук: ВКЛ</button></div>
-<div class="foot">Первая версия • Работает на телефоне и компьютере</div>
+<div class="top"><div><div class="brand">PIANO RUSH <span style="color:#a98bff">2.0</span></div><div class="sub">PLAY THE BEAT • FEEL THE FLOW</div></div><div style="text-align:right"><div class="sub">РЕКОРД</div><b id="best">0</b></div></div>
+<div class="stats"><div class="stat"><small>СЧЁТ</small><b id="score">0</b></div><div class="stat"><small>КОМБО</small><b id="combo">0</b></div><div class="stat"><small>ЖИЗНИ</small><b id="lives">3</b></div><div class="stat"><small>ТОЧНОСТЬ</small><b id="acc">100%</b></div></div>
+<div id="board"><div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div><div id="hitline"></div><div id="hint">НАЖИМАЙ НА ПЛИТКИ В ТАКТ</div>
+<div class="overlay" id="overlay"><div style="font-size:42px">🎹</div><h1>PIANO RUSH 2.0</h1><p>Выбери мелодию и сложность. Плитки появляются в ритме оригинальной музыки, созданной для этой игры.</p>
+<div class="tag" style="margin:5px 0">ВЫБЕРИ МЕЛОДИЮ</div>
+<button class="choice active" data-song="neon">🌌 Neon Pulse <small>Электронная • 100 BPM</small></button>
+<button class="choice" data-song="starlight">✨ Starlight <small>Мягкая • 88 BPM</small></button>
+<button class="choice" data-song="rush">⚡ Fast Lane <small>Быстрая • 124 BPM</small></button>
+<div class="tag" style="margin:10px 0 5px">СЛОЖНОСТЬ</div>
+<div style="display:flex;gap:6px;margin-bottom:12px"><button class="secondary diff active" data-diff="easy">Легко</button><button class="secondary diff" data-diff="normal">Норма</button><button class="secondary diff" data-diff="hard">Сложно</button></div>
+<button id="start" class="wide">НАЧАТЬ ИГРУ</button></div></div>
+<div class="progress"><i id="progress"></i></div>
+<div class="controls"><button id="pause" class="secondary">Ⅱ Пауза</button><button id="sound" class="secondary">♫ Звук: ВКЛ</button><button id="menu" class="secondary">☰ Меню</button></div>
+<div class="foot">Три оригинальные синтезированные мелодии • Работает офлайн после первого открытия</div>
 </main>
 <script>
 (()=> {
-const board=document.querySelector('#board'),overlay=document.querySelector('#overlay');
-const scoreEl=document.querySelector('#score'),comboEl=document.querySelector('#combo'),livesEl=document.querySelector('#lives');
-let tiles=[],score=0,combo=0,lives=3,best=0,running=false,paused=false,sound=true,last=0,spawn=0,speed=205,raf=0,audio;
-const lanes=[...document.querySelectorAll('.lane')],H=()=>board.clientHeight,hit=()=>H()*.86;
-function ui(){scoreEl.textContent=score;comboEl.textContent=combo;livesEl.textContent=lives}
-function beep(n){if(!sound)return;try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=[262,330,392,523][n];g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.17);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.18)}catch(e){}}
-function draw(){tiles.forEach(t=>{t.el.style.transform=`translateY(${t.y}px)`})}
-function miss(){lives--;combo=0;ui();if(lives<=0)finish()}
-function finish(){running=false;cancelAnimationFrame(raf);overlay.style.display='flex';overlay.innerHTML=`<div style="font-size:40px">🎼</div><h1>ИГРА ОКОНЧЕНА</h1><p>Счёт: <b>${score}</b><br>Комбо: ${combo}</p><button id="again">ЕЩЁ РАЗ</button>`;document.querySelector('#again').onclick=start}
-function frame(now){if(!running||paused)return;let dt=Math.min((now-last)/1000,.05);last=now;spawn+=dt;speed=205+Math.min(score*.7,220);if(spawn>Math.max(.4,1.05-score*.0015)){spawn=0;let n=Math.floor(Math.random()*4);let el=document.createElement('div');el.className='tile';lanes[n].append(el);tiles.push({lane:n,y:-85,el})}
-for(let i=tiles.length-1;i>=0;i--){let t=tiles[i];t.y+=speed*dt;if(t.y>hit()+24){t.el.remove();tiles.splice(i,1);miss();if(!running)return}}
-draw();raf=requestAnimationFrame(frame)}
-function start(){cancelAnimationFrame(raf);tiles.forEach(t=>t.el.remove());tiles=[];score=combo=spawn=0;lives=3;running=true;paused=false;last=performance.now();ui();overlay.style.display='none';document.querySelector('#pause').textContent='Ⅱ Пауза';raf=requestAnimationFrame(frame)}
-function tap(n){if(!running||paused)return;let list=tiles.map((t,i)=>({t,i})).filter(x=>x.t.lane===n&&x.t.y+78>hit()-75&&x.t.y<hit()+24).sort((a,b)=>Math.abs(a.t.y+39-hit())-Math.abs(b.t.y+39-hit()));if(!list.length){miss();return}let {i,t}=list[0];t.el.remove();tiles.splice(i,1);score+=10+Math.min(combo,30);combo++;beep(n);ui()}
+const $=s=>document.querySelector(s),board=$('#board'),overlay=$('#overlay'),lanes=[...document.querySelectorAll('.lane')];
+let song='neon',difficulty='easy',tiles=[],score=0,combo=0,lives=3,misses=0,hits=0,running=false,paused=false,sound=true,last=0,raf=0,elapsed=0,nextBeat=0,audio=null,beatTimer=null,startedAt=0,best=Number(localStorage.getItem('pr2best')||0);
+const songs={
+ neon:{bpm:100,notes:[0,2,1,3,2,0,1,2,3,1,0,2,1,3,2,1],freq:[261.63,329.63,392,523.25],wave:'triangle'},
+ starlight:{bpm:88,notes:[0,1,2,1,3,2,1,0,2,3,2,1,0,1,2,3],freq:[293.66,349.23,440,523.25],wave:'sine'},
+ rush:{bpm:124,notes:[0,2,3,1,2,0,3,2,1,3,0,2,1,0,3,2],freq:[220,277.18,329.63,440],wave:'square'}
+};
+const settings={easy:{step:2,life:5},normal:{step:1,life:3},hard:{step:1,life:2}};
+function ui(){ $('#score').textContent=score;$('#combo').textContent=combo;$('#lives').textContent=lives;$('#best').textContent=best;$('#acc').textContent=(hits+misses?Math.round(hits/(hits+misses)*100):100)+'%'}
+function initAudio(){try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch(e){}}
+function tone(lane,when=0,dur=.22,volume=.065){if(!sound||!audio)return;let s=songs[song],o=audio.createOscillator(),g=audio.createGain();o.type=s.wave;o.frequency.value=s.freq[lane];g.gain.setValueAtTime(.0001,audio.currentTime+when);g.gain.exponentialRampToValueAtTime(volume,audio.currentTime+when+.018);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+when+dur);o.connect(g);g.connect(audio.destination);o.start(audio.currentTime+when);o.stop(audio.currentTime+when+dur+.02)}
+function addTile(lane){let el=document.createElement('div');el.className='tile';lanes[lane].append(el);tiles.push({lane,y:-82,el})}
+function draw(){tiles.forEach(t=>t.el.style.transform=`translateY(${t.y}px)`)}
+function fx(lane){let el=document.createElement('div');el.className='hitfx';el.style.left=(lane*25)+'%';board.append(el);setTimeout(()=>el.remove(),190)}
+function menu(){running=false;paused=false;cancelAnimationFrame(raf);tiles.forEach(t=>t.el.remove());tiles=[];$('#pause').textContent='Ⅱ Пауза';overlay.style.display='flex';overlay.innerHTML=`<div style="font-size:40px">🎹</div><h1>PIANO RUSH 2.0</h1><p>Выбери мелодию и сложность. Нажми «Начать игру».</p><div class="tag">МЕЛОДИЯ</div><button class="choice ${song==='neon'?'active':''}" data-song="neon">🌌 Neon Pulse <small>Электронная • 100 BPM</small></button><button class="choice ${song==='starlight'?'active':''}" data-song="starlight">✨ Starlight <small>Мягкая • 88 BPM</small></button><button class="choice ${song==='rush'?'active':''}" data-song="rush">⚡ Fast Lane <small>Быстрая • 124 BPM</small></button><div class="tag" style="margin:9px">СЛОЖНОСТЬ</div><div style="display:flex;gap:6px;margin-bottom:12px"><button class="secondary diff ${difficulty==='easy'?'active':''}" data-diff="easy">Легко</button><button class="secondary diff ${difficulty==='normal'?'active':''}" data-diff="normal">Норма</button><button class="secondary diff ${difficulty==='hard'?'active':''}" data-diff="hard">Сложно</button></div><button id="start" class="wide">НАЧАТЬ ИГРУ</button>`;bindMenu()}
+function bindMenu(){overlay.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>{song=b.dataset.song;bindMenu();});overlay.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;bindMenu()});$('#start').onclick=start}
+function finish(){running=false;cancelAnimationFrame(raf);best=Math.max(best,score);localStorage.setItem('pr2best',best);ui();overlay.style.display='flex';overlay.innerHTML=`<div style="font-size:40px">🏆</div><h1>ЗАВЕРШЕНО!</h1><p>Счёт: <b>${score}</b><br>Максимальное комбо: ${combo}<br>Точность: ${$('#acc').textContent}</p><button id="again" class="wide">ЕЩЁ РАЗ</button><button id="back" class="secondary wide" style="margin-top:7px">В МЕНЮ</button>`;$('#again').onclick=start;$('#back').onclick=menu}
+function miss(){misses++;combo=0;lives--;ui();if(lives<=0)finish()}
+function start(){initAudio();tiles.forEach(t=>t.el.remove());tiles=[];score=combo=hits=misses=elapsed=0;lives=settings[difficulty].life;running=true;paused=false;nextBeat=0;last=performance.now();startedAt=last;overlay.style.display='none';$('#pause').textContent='Ⅱ Пауза';ui();raf=requestAnimationFrame(frame)}
+function frame(now){if(!running||paused)return;let dt=Math.min((now-last)/1000,.05);last=now;elapsed+=dt;let s=songs[song],beat=60/s.bpm,travel=1.55;while(nextBeat*beat<elapsed+.12){let idx=nextBeat*settings[difficulty].step;if(idx<s.notes.length*12){addTile(s.notes[idx%s.notes.length]);tone(s.notes[idx%s.notes.length],0,.11,.018)}nextBeat++}
+let velocity=(board.clientHeight*.72)/travel;for(let i=tiles.length-1;i>=0;i--){let t=tiles[i];t.y+=velocity*dt;if(t.y>board.clientHeight*.86+22){t.el.remove();tiles.splice(i,1);miss();if(!running)return}}
+draw();$('#progress').style.width=((elapsed% (beat*16))/(beat*16)*100)+'%';raf=requestAnimationFrame(frame)}
+function tap(n){if(!running||paused)return;let h=board.clientHeight*.86,opts=tiles.map((t,i)=>({t,i})).filter(x=>x.t.lane===n&&x.t.y+76>h-72&&x.t.y<h+22).sort((a,b)=>Math.abs(a.t.y+38-h)-Math.abs(b.t.y+38-h));if(!opts.length){miss();return}let {t,i}=opts[0];t.el.remove();tiles.splice(i,1);hits++;combo++;score+=10+Math.min(combo,40);best=Math.max(best,score);tone(n);fx(n);ui()}
 board.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;let r=board.getBoundingClientRect();tap(Math.max(0,Math.min(3,Math.floor((e.clientX-r.left)/r.width*4))))});
-document.querySelector('#start').onclick=start;
-document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;document.querySelector('#pause').textContent=paused?'▶ Продолжить':'Ⅱ Пауза';if(paused)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(frame)}};
-document.querySelector('#sound').onclick=()=>{sound=!sound;document.querySelector('#sound').textContent='♫ Звук: '+(sound?'ВКЛ':'ВЫКЛ')};
-let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;let b=document.querySelector('#install');b.hidden=false;b.onclick=async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;b.hidden=true}});
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('#start').onclick=start;bindMenu();
+$('#pause').onclick=()=>{if(!running)return;paused=!paused;$('#pause').textContent=paused?'▶ Продолжить':'Ⅱ Пауза';if(paused)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(frame)}};
+$('#sound').onclick=()=>{sound=!sound;$('#sound').textContent='♫ Звук: '+(sound?'ВКЛ':'ВЫКЛ')};$('#menu').onclick=menu;ui();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
-</script>
-</body></html>
+</script></body></html>
