@@ -318,8 +318,30 @@ $('sound').textContent='♫ Звук: '+(sound?'ВКЛ':'ВЫКЛ');
 $('menu').onclick=showMenu;
 bindMenu();
 update();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
-navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js')
+    .then(registration => {
+      registration.update();
+
+      setInterval(() => {
+        registration.update();
+      }, 60000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          registration.update();
+        }
+      });
+    })
+    .catch(error => console.log('Update error:', error));
 }
 })();
 </script>
